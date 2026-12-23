@@ -1,0 +1,688 @@
+CLAUDE PROMPTS
+==============
+Project: CampusFix (Django Helpdesk Ticket Management System)
+Student: Mamuna Waseem
+Student ID: F24_BSAI_A_0012
+Course: CS3633 - Web Programming
+AI tool used: Claude Code (VS Code extension)
+
+All prompts are listed in the order they were sent. Written prompts are copied
+as they were typed. Screenshots and pasted terminal output are described in
+[square brackets].
+
+
+======================================================================
+PROMPT 1
+======================================================================
+I want you to create a complete Django Helpdesk Ticket Management System project in my currently opened VS Code workspace.
+
+**Project Folder Name:** `F24_BSAI_A_0012_Finalterm`
+
+**Django Project Name:** `helpdesk_project`
+
+**Django App Name:** `tickets`
+
+### 1. Create Project Structure
+
+Create the following folders and files automatically:
+
+```text
+F24_BSAI_A_0012_Finalterm/
+│
+├── .venv/
+├── helpdesk_project/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── tickets/
+│   ├── migrations/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+│
+├── templates/
+│   ├── base.html
+│   ├── tickets/
+│   │   ├── ticket_list.html
+│   │   ├── ticket_detail.html
+│   │   ├── ticket_form.html
+│   │   └── ticket_confirm_delete.html
+│   └── registration/
+│       └── login.html
+│
+├── manage.py
+└── queries.txt
+```
+
+### 2. Setup Requirements
+
+- Create a Python virtual environment named `.venv`.
+- Install Django inside the virtual environment.
+- Create the Django project using `django-admin startproject helpdesk_project .`
+- Create the application using `python manage.py startapp tickets`.
+- Register the `tickets` application in `INSTALLED_APPS`.
+- Configure the templates directory.
+- Configure static files if required.
+- Use SQLite as the database.
+- Configure project URLs and application URLs.
+- Initialize Git using `git init`.
+
+### 3. Important Instructions
+
+1. Create every missing folder and file automatically.
+2. Do not just show me code; actually create the files in my VS Code workspace.
+3. Use correct Django naming conventions.
+4. Do not create unnecessary folders or files.
+5. Do not overwrite existing files without checking them first.
+6. Keep the project structure exactly as specified.
+7. Make sure all imports and configurations are correct.
+8. After creating the project, verify that Django is installed and the project configuration works.
+9. Run `python manage.py check`.
+10. Fix any errors you find.
+
+### 4. Final Output
+
+When finished, tell me:
+- Which folders and files were created.
+- Which commands were executed.
+- Whether Django setup was successful.
+- Whether any errors remain.
+
+**Important:** Work directly in my currently opened VS Code workspace. Complete the folder and file creation instead of only explaining the steps. Do not start implementing extra features yet.
+
+
+======================================================================
+PROMPT 2
+======================================================================
+[Pasted terminal output: .venv created, Django 6.1.4 installed, "System check
+identified no issues", and "git is not recognized" error]
+
+
+======================================================================
+PROMPT 3
+======================================================================
+[Pasted terminal output: "git status" error, git not recognized]
+
+
+======================================================================
+PROMPT 4
+======================================================================
+You are an expert Django developer. I need you to build my complete university final-term lab assessment project directly in my currently opened VS Code workspace.
+
+# PROJECT INFORMATION
+
+University: Riphah International University, Sahiwal Campus
+Department: Computer Science
+Course: CS3633 – Web Programming
+Instructor: Muhammad Umar Draz
+Program: BS Artificial Intelligence
+Semester: 5th Semester (FALL26)
+Student Name: Mamuna Waseem
+Student ID: F24_BSAI_A_0012
+
+Project Name: CampusFix
+Project Folder: F24_BSAI_A_0012_Finalterm
+Django Project: helpdesk_project
+Django App: tickets
+
+# IMPORTANT INSTRUCTIONS
+
+- Work directly inside my currently opened VS Code workspace.
+- Use Python and Django only.
+- Create and use a virtual environment named .venv.
+- Use Django generic class-based views (ListView, DetailView, CreateView, UpdateView).
+- Use Bootstrap 5 for styling.
+- Do not install unnecessary third-party packages.
+- Use SQLite database.
+- Follow all four assessment tasks in order.
+- Do not just provide code. Actually create and configure all files.
+- Check existing files before overwriting them.
+- Keep the code simple and suitable for a 5th-semester BS AI student.
+- Do not skip any assessment requirement.
+
+# TASK 01 – PROJECT SETUP AND MODELS (6 MARKS)
+
+1. Create the project folder:
+   F24_BSAI_A_0012_Finalterm
+
+2. Create virtual environment:
+   python -m venv .venv
+
+3. Activate virtual environment on Windows:
+   .venv\Scripts\activate
+
+4. Install Django:
+   python -m pip install django
+
+5. Create Django project:
+   django-admin startproject helpdesk_project .
+
+6. Create application:
+   python manage.py startapp tickets
+
+7. Add tickets to INSTALLED_APPS.
+
+8. In tickets/models.py create two models.
+
+CATEGORY MODEL:
+- name: CharField(max_length=100)
+- Add a readable __str__ method.
+
+TICKET MODEL:
+- title: CharField(max_length=200)
+- description: TextField
+- priority: Choices Low, Medium, High
+- Default priority: Medium
+- created_at: DateTimeField(auto_now_add=True)
+- category: ForeignKey to Category with on_delete=PROTECT
+- reporter: ForeignKey to Django's built-in User model with on_delete=CASCADE
+- Add a readable __str__ method.
+- Add get_absolute_url() that uses reverse('ticket_detail', kwargs={'pk': self.pk}).
+
+9. Run:
+   python manage.py makemigrations
+   python manage.py migrate
+
+10. Create superuser using:
+    python manage.py createsuperuser
+
+Do not invent a superuser password. Let me enter it in the terminal.
+
+11. Register Category and Ticket in tickets/admin.py.
+
+12. In TicketAdmin display:
+    - title
+    - priority
+    - category
+    - reporter
+    - created_at
+
+13. Using Django admin, I will manually add:
+    - Two categories: Network and Hardware
+    - Three sample tickets
+    - Two normal users: staff1 and student1
+
+Do not automatically create duplicate users or categories.
+
+14. Create queries.txt containing these two ORM queries:
+
+High priority tickets:
+Ticket.objects.filter(priority='High')
+
+Count tickets in one category:
+Ticket.objects.filter(category__name='Network').count()
+
+Use the Django shell to verify both queries after the database is ready.
+
+# TASK 02 – TEMPLATES AND DISPLAY PAGES (7 MARKS)
+
+1. Create a project-level templates folder.
+
+2. Configure the TEMPLATES setting in settings.py to use the project-level templates directory.
+
+3. Create templates/base.html.
+
+It must contain:
+- HTML5 structure
+- Viewport meta tag
+- Bootstrap 5 CSS
+- Bootstrap 5 JavaScript
+- Navbar with CampusFix brand
+- CampusFix brand links to the ticket list using its named URL.
+- Navbar should have clean and simple Bootstrap styling.
+
+4. Create tickets/urls.py.
+
+5. Configure project urls.py and include application URLs.
+
+6. Create the home page at URL: /
+
+Use generic ListView.
+
+Requirements:
+- Show newest tickets first.
+- Use ordering = ['-created_at'].
+- Show ticket title as a link to its detail page.
+- Show priority.
+- Show category name.
+- Show reporter username.
+- Show created date in this format: 20 Dec 2026.
+- Display "No tickets yet." if there are no tickets.
+
+7. Create ticket detail page:
+   URL: tickets/<int:pk>/
+
+Use generic DetailView.
+
+Show:
+- Ticket title
+- Description
+- Priority
+- Category
+- Reporter
+- Created date
+- Link back to ticket list
+
+Give every URL a meaningful name.
+
+# TASK 03 – FORMS, AUTHENTICATION AND PERMISSIONS (12 MARKS)
+
+1. Create tickets/forms.py.
+
+Create TicketForm using Django ModelForm.
+
+Fields:
+- title
+- description
+- priority
+- category
+
+Add custom title validation:
+- Title must contain at least 5 characters.
+- If shorter, show a clear validation error:
+  "Title must be at least 5 characters long."
+
+2. Create new ticket page:
+   URL: tickets/new/
+
+Use generic CreateView.
+
+Requirements:
+- Use TicketForm.
+- Automatically assign request.user as reporter.
+- Never allow the user to select or change the reporter through the form.
+- Include {% csrf_token %}.
+- Include a Save button.
+- After successful creation, redirect to ticket detail page.
+
+3. Add "+ New Ticket" link to the navbar.
+
+4. AUTHENTICATION
+
+Use Django built-in authentication.
+
+URLs:
+- accounts/login/
+- accounts/logout/
+
+Use LoginView and LogoutView.
+
+Create:
+templates/registration/login.html
+
+Configure:
+- LOGIN_URL
+- LOGIN_REDIRECT_URL
+- LOGOUT_REDIRECT_URL
+
+5. NAVBAR AUTHENTICATION
+
+When a user is logged in:
+- Show their username.
+- Show a Logout button.
+- Show "+ New Ticket" link.
+
+When a user is not logged in:
+- Show Login link.
+
+6. LOGIN REQUIRED
+
+All ticket pages must only be accessible to logged-in users.
+
+Use LoginRequiredMixin with the appropriate generic class-based views.
+
+7. EDIT TICKET
+
+Create edit page:
+URL: tickets/<int:pk>/edit/
+
+Use generic UpdateView with TicketForm.
+
+Important permission requirement:
+- Only the ticket reporter can edit their own ticket.
+- If another logged-in user tries to edit the ticket, return HTTP 403 Forbidden.
+- Implement this using UserPassesTestMixin or another appropriate Django permission approach.
+- Do not simply hide the Edit link; enforce permission on the server side.
+
+8. DETAIL PAGE
+
+Show the Edit link only if the logged-in user is the ticket reporter.
+
+# TASK 04 – GIT AND FINAL SUBMISSION (5 MARKS)
+
+1. Initialize Git inside the project folder:
+   git init
+
+2. Create .gitignore containing:
+
+.venv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+
+3. Create requirements.txt using:
+   python -m pip freeze > requirements.txt
+
+4. Create at least three Git commits, one after each completed task.
+
+Use these commit messages:
+
+After Task 01:
+git add .
+git commit -m "Complete Task 01: Project setup and models"
+
+After Task 02:
+git add .
+git commit -m "Complete Task 02: Templates and ticket pages"
+
+After Task 03:
+git add .
+git commit -m "Complete Task 03: Forms authentication and permissions"
+
+After Task 04:
+git add .
+git commit -m "Complete Task 04: Git and final submission"
+
+If a Git identity is not configured, ask me to configure it instead of inventing my details.
+
+# REQUIRED PROJECT STRUCTURE
+
+F24_BSAI_A_0012_Finalterm/
+│
+├── .venv/
+├── .git/
+├── helpdesk_project/
+│   ├── __init__.py
+│   ├── settings.py
+│   ├── urls.py
+│   ├── asgi.py
+│   └── wsgi.py
+│
+├── tickets/
+│   ├── migrations/
+│   ├── __init__.py
+│   ├── admin.py
+│   ├── apps.py
+│   ├── forms.py
+│   ├── models.py
+│   ├── tests.py
+│   ├── urls.py
+│   └── views.py
+│
+├── templates/
+│   ├── base.html
+│   ├── tickets/
+│   │   ├── ticket_list.html
+│   │   ├── ticket_detail.html
+│   │   ├── ticket_form.html
+│   │   └── ticket_confirm_delete.html (only if required)
+│   └── registration/
+│       └── login.html
+│
+├── .gitignore
+├── manage.py
+├── queries.txt
+└── requirements.txt
+
+# DESIGN REQUIREMENTS
+
+Use simple, professional Bootstrap 5 design.
+
+- CampusFix branding.
+- Clean navbar.
+- Responsive layout.
+- Ticket list displayed in Bootstrap cards or table.
+- Different Bootstrap badges for Low, Medium and High priorities.
+- Simple ticket forms.
+- Clear Login page.
+- Consistent spacing and readable text.
+
+Do not overcomplicate the design.
+
+# FINAL TESTING
+
+After completing all tasks:
+
+1. Run:
+   python manage.py check
+
+2. Run:
+   python manage.py makemigrations
+
+3. Run:
+   python manage.py migrate
+
+4. Verify all URLs and named URL patterns.
+
+5. Verify ticket creation.
+6. Verify ticket listing and detail pages.
+7. Verify login and logout.
+8. Verify reporter is automatically assigned.
+9. Verify title validation.
+10. Verify that another user receives HTTP 403 when trying to edit someone else's ticket.
+11. Verify Git commits using:
+    git log --oneline
+
+12. Check that requirements.txt exists.
+
+13. Do not include the .venv folder in the final ZIP file.
+
+# FINAL OUTPUT
+
+When everything is complete:
+
+- Show me the final folder structure.
+- Tell me which assessment tasks are completed.
+- Tell me how to run the project.
+- Tell me how to create the superuser.
+- Tell me how to add categories, tickets and normal users through Django admin.
+- Tell me how to test the reporter-only edit permission.
+- Tell me how to create the final ZIP without .venv.
+- Report any remaining errors honestly.
+
+IMPORTANT: Build the actual working project in my VS Code workspace. Do not stop after creating only the folder structure. Follow the assessment requirements exactly and complete the project task by task.
+
+
+======================================================================
+PROMPT 5
+======================================================================
+ma na kya karna haa ya task kasa perform karo
+
+
+======================================================================
+PROMPT 6
+======================================================================
+[Pasted terminal output: superuser created successfully, then "That username
+is already taken" when the command was run again]
+
+
+======================================================================
+PROMPT 7
+======================================================================
+ab aga kya karna haa ?
+
+
+======================================================================
+PROMPT 8
+======================================================================
+[Screenshot: Django admin home page]
+
+
+======================================================================
+PROMPT 9
+======================================================================
+[Screenshot: Network category added in Django admin]
+
+
+======================================================================
+PROMPT 10
+======================================================================
+[Screenshot: Django admin recent actions, Network and staff1 added]
+
+
+======================================================================
+PROMPT 11
+======================================================================
+Abhi yeh baqi hai: Hardware category, student1 user aur 3 tickets. KA KASA KARNA HA STEP BY STEP
+
+
+======================================================================
+PROMPT 12
+======================================================================
+[Screenshot: three tickets in the Django admin list]
+
+
+======================================================================
+PROMPT 13
+======================================================================
+step 3git ko kon sa name batha ha jis pa mara git hub ka account ha
+
+
+======================================================================
+PROMPT 14
+======================================================================
+princessmona698-crypto
+Mamuna Waseem
+[email address removed for privacy]
+
+
+======================================================================
+PROMPT 15
+======================================================================
+[Pasted terminal output: Task 01 commit completed]
+
+
+======================================================================
+PROMPT 16
+======================================================================
+plz is folder na khud filne bana ka doe add kar doo terminal pa jo comand paste karne ha wo ma khud kar late
+
+
+======================================================================
+PROMPT 17
+======================================================================
+done
+
+
+======================================================================
+PROMPT 18
+======================================================================
+student1 ka passward kya tha?
+
+
+======================================================================
+PROMPT 19
+======================================================================
+[Screenshot: CampusFix ticket list page, logged in as student1]
+
+
+======================================================================
+PROMPT 20
+======================================================================
+[Screenshot: New Ticket form showing "Title must be at least 5 characters long."]
+
+
+======================================================================
+PROMPT 21
+======================================================================
+[Pasted terminal output: Ran 9 tests, FAILED (failures=1)]
+
+
+======================================================================
+PROMPT 22
+======================================================================
+[Pasted terminal output: Task 03 commit completed, three commits in the log]
+
+
+======================================================================
+PROMPT 23
+======================================================================
+[Screenshots: VS Code Pylance warnings, "Import django could not be resolved
+from source"]
+
+
+======================================================================
+PROMPT 24
+======================================================================
+[Pasted terminal output: Task 04 commit completed, four commits in the log]
+
+
+======================================================================
+PROMPT 25
+======================================================================
+4 task compalte ho gya ha ?
+
+
+======================================================================
+PROMPT 26
+======================================================================
+oky a gya ha
+
+
+======================================================================
+PROMPT 27
+======================================================================
+now create the github repo.name:(public) ,f24-bsai-a-0012_final term file name: jo ha , github repo.link.text
+
+
+======================================================================
+PROMPT 28
+======================================================================
+ma na kya karan ha step by step batow mujhaa
+
+
+======================================================================
+PROMPT 29
+======================================================================
+browser ma repo kasa du?
+
+
+======================================================================
+PROMPT 30
+======================================================================
+[Screenshot: new empty GitHub repository]
+
+
+======================================================================
+PROMPT 31
+======================================================================
+[Pasted terminal output: ZIP created, 9 tests OK, git push waiting for browser
+authentication]
+
+
+======================================================================
+PROMPT 32
+======================================================================
+[Screenshot: GitHub "Confirm access" verification page]
+
+
+======================================================================
+PROMPT 33
+======================================================================
+[Screenshot: GitHub 404 page]
+
+
+======================================================================
+PROMPT 34
+======================================================================
+[Screenshot: GitHub repository "Quick setup" page]
+
+
+======================================================================
+PROMPT 35
+======================================================================
+[Screenshot: blank browser page after GitHub login]
+
+
+======================================================================
+PROMPT 36
+======================================================================
+ab ak kam karo ma na jo be tuma prompte de haaa un ko colact kar ka is ke project ma ak text file bana doo claude prompts.test  ka name sa or us na sari prompte add kar do
