@@ -1,7 +1,46 @@
 {% extends "base.html" %}
 
-{% block title %}Tickets{% endblock %}
+{% block title %}All Tickets{% endblock %}
 
 {% block content %}
-<h1>Tickets</h1>
+<h1 class="h3 mb-3">All Tickets</h1>
+
+{% if tickets %}
+<div class="card shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+                <tr>
+                    <th>Title</th>
+                    <th>Priority</th>
+                    <th>Category</th>
+                    <th>Reporter</th>
+                    <th>Created</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for ticket in tickets %}
+                <tr>
+                    <td><a href="{% url 'ticket_detail' pk=ticket.pk %}">{{ ticket.title }}</a></td>
+                    <td>
+                        {% if ticket.priority == 'High' %}
+                        <span class="badge text-bg-danger">High</span>
+                        {% elif ticket.priority == 'Medium' %}
+                        <span class="badge text-bg-warning">Medium</span>
+                        {% else %}
+                        <span class="badge text-bg-success">Low</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ ticket.category.name }}</td>
+                    <td>{{ ticket.reporter.username }}</td>
+                    <td>{{ ticket.created_at|date:"d M Y" }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">No tickets yet.</div>
+{% endif %}
 {% endblock %}
