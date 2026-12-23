@@ -106,6 +106,13 @@ USE_TZ = True
 STATIC_URL = 'static/'
 
 
+# Authentication (names of URL patterns)
+
+LOGIN_URL = 'login'
+LOGIN_REDIRECT_URL = 'ticket_list'
+LOGOUT_REDIRECT_URL = 'login'
+
+
 # Default primary key field type
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
