@@ -1,0 +1,5 @@
+High priority tickets:
+Ticket.objects.filter(priority='High')
+
+Count tickets in one category:
+Ticket.objects.filter(category__name='Network').count()
